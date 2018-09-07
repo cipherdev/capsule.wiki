@@ -62,5 +62,10 @@ reboot
 ***
 Add repository
 ```
-http://yum.oracle.com/​repo/​OracleLinux/​OL7/​latest/​aarch64
+[tools_repo]
+name=Tools need to install fwupdate elfutils popt efivar ($basearch)
+baseurl=http://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64
+enabled=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
+gpgcheck=0
 ```
