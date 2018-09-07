@@ -28,24 +28,20 @@ reboot
 ### Oracle Linux
 ```
 # Install the tools to development
+yum update -y
 yum groupinstall -y "Development Tools"
 yum install -y gcc make wget
-# Download the tool to fwupdate
-mkdir pkg; pushd pkg
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-0.170-4.el7.aarch64.rpm
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-default-yama-scope-0.170-4.el7.noarch.rpm
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-devel-0.170-4.el7.aarch64.rpm
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-libelf-0.170-4.el7.aarch64.rpm
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-libelf-devel-0.170-4.el7.aarch64.rpm
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-libs-0.170-4.el7.aarch64.rpm
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/popt-1.13-16.el7.aarch64.rpm
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/popt-devel-1.13-16.el7.aarch64.rpm
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/efivar-31-4.el7.aarch64.rpm
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/efivar-libs-31-4.el7.aarch64.rpm
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/fwupdate-9-8.0.1.el7.aarch64.rpm
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/fwupdate-efi-9-8.0.1.el7.aarch64.rpm
-wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/fwupdate-libs-9-8.0.1.el7.aarch64.rpm
+
+# Add repo
+vi /etc/yum.repos.d/public-yum-ol7.repo
+[tools_repo]
+name=Tools need to install fwupdate elfutils popt efivar ($basearch)
+baseurl=http://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64
+enabled=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
+gpgcheck=0
 # Install the package
+yum install -y elfutils* popt* efivar* fwupdate*
 rpm -ivh --force *.rpm
 # Move shim*.efi to another location
 mkdir ./shim_bk
@@ -69,3 +65,18 @@ enabled=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
 gpgcheck=0
 ```
+# Download the tool to fwupdate
+mkdir pkg; pushd pkg
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-0.170-4.el7.aarch64.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-default-yama-scope-0.170-4.el7.noarch.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-devel-0.170-4.el7.aarch64.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-libelf-0.170-4.el7.aarch64.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-libelf-devel-0.170-4.el7.aarch64.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-libs-0.170-4.el7.aarch64.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/popt-1.13-16.el7.aarch64.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/popt-devel-1.13-16.el7.aarch64.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/efivar-31-4.el7.aarch64.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/efivar-libs-31-4.el7.aarch64.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/fwupdate-9-8.0.1.el7.aarch64.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/fwupdate-efi-9-8.0.1.el7.aarch64.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/fwupdate-libs-9-8.0.1.el7.aarch64.rpm
