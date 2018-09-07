@@ -35,7 +35,7 @@ yum install -y gcc make wget
 # Add repo
 vi /etc/yum.repos.d/public-yum-ol7.repo
 [tools_repo]
-name=Tools need to install fwupdate elfutils popt efivar ($basearch)
+name=Tools need to install gnu-efi elfutils popt ($basearch)
 baseurl=http://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64
 enabled=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
