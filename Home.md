@@ -7,7 +7,7 @@ yum groupinstall -y "Development Tools"
 yum install -y gcc make wget
 yum install -y elfutils gnu-efi* popt*
 # Git the source 
-git clone https://github.com/rhboot/efivar.git 
+git clone https://github.com/rhboot/efivar.git
 checkout -b tag35 35
 make; make install 
 git clone https://github.com/rhboot/fwupdate.git
@@ -41,8 +41,13 @@ enabled=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
 gpgcheck=0
 # Install the package
-yum install -y elfutils* popt* efivar* fwupdate*
-rpm -ivh --force *.rpm
+yum install -y gnu-efi* elfutils* popt* libfwup*
+# Git the source 
+git clone https://github.com/rhboot/efivar.git
+checkout -b tag35 35
+make; make install 
+git clone https://github.com/rhboot/fwupdate.git
+make; make install
 # Move shim*.efi to another location
 mkdir ./shim_bk
 mv /boot/efi/EFI/redhat/shim*.efi ./shim_bk
