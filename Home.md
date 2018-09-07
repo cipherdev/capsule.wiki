@@ -66,6 +66,7 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
 gpgcheck=0
 ```
 # Download the tool to fwupdate
+```
 mkdir pkg; pushd pkg
 wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-0.170-4.el7.aarch64.rpm
 wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/elfutils-default-yama-scope-0.170-4.el7.noarch.rpm
@@ -80,3 +81,4 @@ wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/efiva
 wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/fwupdate-9-8.0.1.el7.aarch64.rpm
 wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/fwupdate-efi-9-8.0.1.el7.aarch64.rpm
 wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/fwupdate-libs-9-8.0.1.el7.aarch64.rpm
+```
