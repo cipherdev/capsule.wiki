@@ -60,3 +60,7 @@ mv ./shim_bk/shim*.efi /boot/efi/EFI/redhat/
 reboot
 ```
 ***
+Add repository
+```
+http://yum.oracle.com/​repo/​OracleLinux/​OL7/​latest/​aarch64
+```
