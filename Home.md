@@ -87,3 +87,8 @@ wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/fwupd
 wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/fwupdate-efi-9-8.0.1.el7.aarch64.rpm
 wget https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/getPackage/fwupdate-libs-9-8.0.1.el7.aarch64.rpm
 ```
+***
+Signed Shim Sercure Boot
+```
+efibootmgr -v
+-> List the 
