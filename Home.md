@@ -92,3 +92,39 @@ Signed Shim Sercure Boot
 ```
 efibootmgr -v
 -> List the 
+
+***
+```
+$ tree 
+.
+├── FWUPDATE.SH
+├── package
+│   ├── centos7.5
+│   │   ├── efivar-35-4.el7.centos.a.aarch64.rpm
+│   │   ├── efivar-debuginfo-35-4.el7.centos.a.aarch64.rpm
+│   │   ├── efivar-devel-35-4.el7.centos.a.aarch64.rpm
+│   │   ├── efivar-libs-35-4.el7.centos.a.aarch64.rpm
+│   │   ├── fwupdate-12-2.el7.centos.a.aarch64.rpm
+│   │   ├── fwupdate-debuginfo-12-2.el7.centos.a.aarch64.rpm
+│   │   ├── fwupdate-devel-12-2.el7.centos.a.aarch64.rpm
+│   │   ├── fwupdate-efi-12-2.el7.centos.a.aarch64.rpm
+│   │   └── fwupdate-libs-12-2.el7.centos.a.aarch64.rpm
+│   └── oracle7.5
+│       ├── efivar-35-4.el7.aarch64.rpm
+│       ├── efivar-debuginfo-35-4.el7.aarch64.rpm
+│       ├── efivar-devel-35-4.el7.aarch64.rpm
+│       ├── efivar-libs-35-4.el7.aarch64.rpm
+│       ├── fwupdate-12-2.el7.aarch64.rpm
+│       ├── fwupdate-debuginfo-12-2.el7.aarch64.rpm
+│       ├── fwupdate-devel-12-2.el7.aarch64.rpm
+│       ├── fwupdate-efi-12-2.el7.aarch64.rpm
+│       └── fwupdate-libs-12-2.el7.aarch64.rpm
+├── README
+├── SOURCES
+│   ├── efivar-35.tar.bz2
+│   └── fwupdate-12.tar.bz2
+└── SPECS
+    ├── efivar.spec
+    └── fwupdate.spec
+```
+***
