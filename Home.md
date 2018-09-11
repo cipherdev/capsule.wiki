@@ -94,7 +94,7 @@ efibootmgr -v
 -> List the 
 
 ***
-```
+
 $ tree 
 .
 ├── FWUPDATE.SH
@@ -126,5 +126,5 @@ $ tree
 └── SPECS
     ├── efivar.spec
     └── fwupdate.spec
-```
+
 ***
